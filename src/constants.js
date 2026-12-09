@@ -22,3 +22,5 @@ export const COFFEE_PRICES = {
   espressoConPanna: 14,
   cafeBreve: 15,
 };
+
+export const DISCOUNTED_MOCHA_NAME = '(Discounted) Mocha';
