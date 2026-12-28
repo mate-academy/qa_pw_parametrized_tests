@@ -22,9 +22,15 @@ export class MenuPage {
   }
 
   coffeeCupLocator(coffeeName) {
-    const testId = coffeeName.replace(' ', '_');
+    const dataTestValue = coffeeName.replace(/ /, '_');
 
-    return this.page.getByTestId(testId);
+    return this.page.locator(`[data-test="${dataTestValue}"]`);
+  }
+
+  coffeeCupCost(coffeeName) {
+    return this.page
+      .locator('li', { has: this.coffeeCupLocator(coffeeName) })
+      .locator('small');
   }
 
   async open() {
@@ -63,15 +69,19 @@ export class MenuPage {
     await expect(this.totalCheckout).toContainText(value);
   }
 
-  async assertCappuccinoCupCostHasValue(value) {
-    await expect(this.cappuccinoCupCost).toContainText(value);
-  }
+  // async assertCappuccinoCupCostHasValue(value) {
+  //   await expect(this.cappuccinoCupCost).toContainText(value);
+  // }
 
-  async assertEspressoCupCostHasValue(value) {
-    await expect(this.espressoCupCost).toContainText(value);
-  }
+  // async assertEspressoCupCostHasValue(value) {
+  //   await expect(this.espressoCupCost).toContainText(value);
+  // }
 
   async assertPromoMessageIsVisible() {
     await expect(this.promoMessage).toBeVisible();
+  }
+
+  async assertCoffeeCupCostHasValue(coffeeName, price) {
+    await expect(this.coffeeCupCost(coffeeName)).toContainText(price);
   }
 }
